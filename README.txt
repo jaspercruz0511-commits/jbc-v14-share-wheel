@@ -1,12 +1,8 @@
-JBC ROULETTE V33 — TARGETED SHARED SPIN REPAIR
+JBC V34 — SHARED SPIN FIX
 
-This package is based on the original V33 complete Netlify package. It preserves the outer dual-wheel layout, independent wheel instances, entry loading, Spin Both, and the existing Netlify share function.
+This package preserves the V33 dual-wheel layout, sound toggle, sharing backend, and independent wheels.
+The embedded roulette now completes a spin on either the CSS transition event or a timer fallback, stops ticking before winner rendering, and falls back to an open winner dialog if showModal is unavailable.
 
-Targeted change: the embedded wheel now finalizes a spin from either the wheel transition event or an independent watchdog timer. It stops the ticking sound before winner display, uses a safe dialog fallback, and logs shared-load errors for diagnosis.
+DEPLOY: Upload the CONTENTS of this folder to the same GitHub repository connected to your Netlify site, replacing the existing files. Keep netlify/functions/wheel.mjs, netlify.toml, and package.json in place. Then trigger a fresh Netlify deploy.
 
-IMPORTANT
-- This package has been syntax/structure checked only. It has NOT been deployed to or live-tested on your Netlify account.
-- Keep your current production deploy as a rollback point.
-- Deploy the complete folder, including netlify/functions/wheel.mjs, netlify.toml, and package.json.
-- After deployment, create a NEW share link and test with 5 text entries first.
-- Do not delete existing shared data or old deploys.
+TEST: Open the normal site, load a few entries, create a NEW share link, open that new link in a private/incognito window, and spin. Old links should remain valid because the storage function and data format are unchanged.

@@ -1,8 +1,9 @@
-JBC V34 — SHARED SPIN FIX
+JBC — SHARED WINNER DISPLAY FIX
 
-This package preserves the V33 dual-wheel layout, sound toggle, sharing backend, and independent wheels.
-The embedded roulette now completes a spin on either the CSS transition event or a timer fallback, stops ticking before winner rendering, and falls back to an open winner dialog if showModal is unavailable.
+ROOT CAUSE FIXED: When a shared roulette loaded, the code replaced the entire #winner container textContent. That deleted the nested #winnerText and #winnerMainPhoto elements. The spin handler then crashed when it tried to update #winnerText, so the wheel rotated but no winner appeared.
 
-DEPLOY: Upload the CONTENTS of this folder to the same GitHub repository connected to your Netlify site, replacing the existing files. Keep netlify/functions/wheel.mjs, netlify.toml, and package.json in place. Then trigger a fresh Netlify deploy.
+This version updates only #winnerText and hides #winnerMainPhoto without deleting either element. It preserves the current double-wheel layout, sound controls, share link backend, and existing data format.
 
-TEST: Open the normal site, load a few entries, create a NEW share link, open that new link in a private/incognito window, and spin. Old links should remain valid because the storage function and data format are unchanged.
+DEPLOY: Replace the contents of your existing GitHub repository with the contents of this folder. Keep the netlify/functions/wheel.mjs, netlify.toml, and package.json files. Wait for Netlify to publish the new deploy.
+
+TEST: Open the main site, create a NEW share link, open it in Incognito, and spin a small test list. The winner should appear in the winner box and popup, and the results count should increase.
